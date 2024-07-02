@@ -2,21 +2,65 @@
 This library was made to be easily used by pepole of diffrent skill levels, (aka quite a selection of presets to use)
 
 ## HOW TO REMOVE THE WATERMARK
-If you want to remove the watermark in the corner ( :sad face: ), then you have to credit somewhere else,REQUIRED TO BE SOMEWHERE IN THE MOD, for example in a credits button
-
 ![chrome_lsTBZEuS2O](https://github.com/pavlik609/cyf-main-menu/assets/63738015/2bfdc6c1-28fe-45c2-b694-272f68861a1a)
+If you want to remove the watermark in the corner ( :sad face: ), set
+```lua 
+USE_WATERMARK = false
+```
+somewhere in the EncounterStarting function
 
 # Getting started
 First, lets get aquainted with the structure of the mod. You can implement your own things using two ways (respectively, cant be mixed) :
-
+## Basics
 **FUNCTION OVERRIDE** -
 Basic, just redefine a function
-![Code_hn8Rz5ladA](https://github.com/pavlik609/cyf-main-menu/assets/63738015/b5546ef5-0452-49c8-8d3a-7390f9b2c564)
+```lua
+    bg_anim = function() 
+        lastCorr.x = ((lastCorr.width*lastCorr.xscale)/1.7)-(corritor_time*2) if corritor_time >= lastCorr.width then corritor_time = 0 else 
+        corritor_time = corritor_time +1 end 
+        preset_move(credits_panel)   
+        preset_move(options_panel) 
+        preset_move(main_buttons_panel)    
+    end 
+```
 (bg anim redefined in EncounterStarting)
 
 **FUNCTION AS AN ARGUMENT** - A little bit more complicated, either define a function, or wrap an already existing function in a definition
-![Code_E7yXPV7FiU](https://github.com/pavlik609/cyf-main-menu/assets/63738015/449d692c-c117-411a-9c51-a14fd4758753)
+```lua
+        function()  set_button_selection_as_main("options")
+                    options_panel["targetX"] = 640-options_panel.width/2
+                    main_buttons_panel["targetX"] = 640
+        end,
+```
 (custom function being defined)
+```lua
+        function()  set_button_selection_as_main("options")
+                    options_panel["targetX"] = 640-options_panel.width/2
+                    main_buttons_panel["targetX"] = 640
+        end,
+```
+*You need to wrap already existing functions in a wrap*
+```lua
+function(i) preset_hover_y(i) preset_move(button_table[i]) end,
+```
+## Your first button
+So now lets put that all to play, after we 
+```lua
+require "main_menu"
+```
+at the start of EncounterStarting
 
-![Code_tKO62km1jY](https://github.com/pavlik609/cyf-main-menu/assets/63738015/ae14e477-0a9b-4d66-97ab-4a54cee3a605)
-(already existing function wrapped in a definition)
+Syntax :
+```lua
+    menu_instantiate_button(Number x,Number y,string image,
+        function() "on hover" end,
+
+        function(i) "on exit hover" end,
+
+        function(i) "update" end,
+        
+        function() "on press" end,
+    
+        string button_selection,
+        Sprite parent)
+```
