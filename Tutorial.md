@@ -62,5 +62,16 @@ Syntax :
         function() "on press" end,
     
         string button_selection,
-        Sprite parent)
+        Sprite parent,
+        bool move_before_parent)
 ```
+Now this might seem overwhelming at first, but let's dissect it piece by piece
+- x - Self explanitory, x position (depends on move_before_parent if its absx or local x)
+- y - Self explanitory
+- image - Image path (Note that everyting is in Sprites/MainMenu/*)
+- function "on hover" - A function called every frame while being hovered, usefull with the additional bool ["hovFirst"]
+- function "on exit hover" - A function called the frame that you are no longer hovering on this button
+- function "update" - Called every frame
+- function "on press" - Called when you interact
+
+ADD MORE LATER :)
