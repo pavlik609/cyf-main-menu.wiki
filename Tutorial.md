@@ -74,4 +74,54 @@ Now this might seem overwhelming at first, but let's dissect it piece by piece
 - function "update" - Called every frame
 - function "on press" - Called when you interact
 
-ADD MORE LATER :)
+There are some basic presets, that may fit your assignment, but ill cover on how to create them a little bit later in this post
+
+## Miscellaneous initialization 
+after requiring, we call ```menu_start()```, (note that after this, SOME things may be able to switched around)
+We need to create a bunch of button selections(aka groups)
+```lua
+create_button_selection("main_buttons")
+```
+Set one as the main,by the way this can be called at any point
+```lua
+set_button_selection_as_main("main_buttons")
+```
+Creates a menu sprite, the advantage is that all menu sprites can now be handeled easily using a single array
+```lua
+menu_create_sprite(Number x,Number y,string spr,sprite anchor_sprite,string layer,bool mov_before_parent)
+```
+For further integration, we can make a few variables using
+```lua
+menu_create_variable(key,default_value)
+```
+# Menu integration
+For quality of life, a basic menu slider has been provided
+```lua
+menu_create_slider(30.5,175,"Master_Volume",1.00,0,0.01,nil,nil,options_panel,"options","Master volume : ",function() sound_settings_callback() end,nil)
+```
+The first few are just basic things : x,y, menu variable key, maximum val, minimum val, increment
+
+then override_slider_img and override_knob, used for changing the sprite (honestly you can just change the actuall sprite, use this if you wana have more types)
+
+the button selection, text to show the value, callback for changing the actuall coresponding thing (in the example, the callback contains a bunch of
+NewAudio.SetVolume's, can be anything else though)
+And a function to change the whole text formatting (aka you can use if statements for like a difficulty slider)
+```lua
+function()
+   if MENU_SETTINGS[key] == 1 then
+       display_txt = "Difficulty : Easy"
+   end
+   if MENU_SETTINGS[key] == 2 then
+       display_txt = "Difficulty : Medium"
+   end
+   if MENU_SETTINGS[key] == 3 then
+       display_txt = "Difficulty : Hard"
+   end
+end
+```
+example
+
+# Conclusion
+Thats all, go wild! Personally i woudlnt mind if you tagged me wherever to show your creations,
+
+though this isnt all, the documentation will immensely help you make your own behaviour
