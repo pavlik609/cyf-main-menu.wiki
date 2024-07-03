@@ -97,15 +97,13 @@ menu_create_variable(key,default_value)
 # Menu integration
 For quality of life, a basic menu slider has been provided
 ```lua
-menu_create_slider(30.5,175,"Master_Volume",1.00,0,0.01,nil,nil,options_panel,"options","Master volume : ",function() sound_settings_callback() end,nil)
+menu_create_slider(30.5,175,"Master_Volume",1.00,0,0.01,nil,nil,options_panel,"options",nil)
 ```
 The first few are just basic things : x,y, menu variable key, maximum val, minimum val, increment
 
 then override_slider_img and override_knob, used for changing the sprite (honestly you can just change the actuall sprite, use this if you wana have more types)
 
-the button selection, text to show the value, callback for changing the actuall coresponding thing (in the example, the callback contains a bunch of
-NewAudio.SetVolume's, can be anything else though)
-And a function to change the whole text formatting (aka you can use if statements for like a difficulty slider)
+the button selection, text to show the value and a function to change the whole text formatting (aka you can use if statements for like a difficulty slider)
 ```lua
 function(var)
         if var <= 0.25 then
