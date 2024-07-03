@@ -107,17 +107,20 @@ the button selection, text to show the value, callback for changing the actuall 
 NewAudio.SetVolume's, can be anything else though)
 And a function to change the whole text formatting (aka you can use if statements for like a difficulty slider)
 ```lua
-function()
-   if MENU_SETTINGS[key] == 1 then
-       display_txt = "Difficulty : Easy"
-   end
-   if MENU_SETTINGS[key] == 2 then
-       display_txt = "Difficulty : Medium"
-   end
-   if MENU_SETTINGS[key] == 3 then
-       display_txt = "Difficulty : Hard"
-   end
-end
+function(var)
+        if var <= 0.25 then
+            return "[instant]Low"
+        end
+        if var == 0.5 then
+            return "[instant]Medium"
+        end
+        if var == 0.75 then
+            return "[instant]High"
+        end
+        if var == 1 then
+            return "[instant]Extreme"
+        end
+    end
 ```
 example
 
